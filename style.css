@@ -1,7 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton+SC&display=swap');
+
 html, body {
   margin: 0;
   padding: 0;
 }
+
 canvas {
   display: block;
+}
+
+h1, h2, h3, h4 {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  top: 10px;
+  color: white;
+  font-family: "Anton SC", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 150%;
+  line-height: 1;
+
+  cursor: url("assets/cursorresized.png") 0 0, auto;
+}
+
+h1:hover, h2:hover, h3:hover, h4:hover{
+  color:#318fc9;
+}
+
+h1 {
+  left: 15px;
+}
+
+h2 {
+  left: 100px;
+}
+
+h3 {
+  left: 200px;
+  
+}
+
+h4 {
+  left: 300px;
 }
