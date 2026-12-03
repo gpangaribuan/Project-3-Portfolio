@@ -3,6 +3,7 @@ let about;
 
 let aboutNote;
 let worksNote;
+let connectNote;
 let trebleClef;
 let bassClef;
 let doubleEighth;
