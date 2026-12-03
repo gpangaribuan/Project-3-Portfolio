@@ -45,14 +45,14 @@ async function setup() {
 
   //images
   cover = await loadImage('assets/intro.jpg');
-  aboutNote = await loadImage('assets/about note.png');
+  aboutNote = await loadImage('assets/aboutnote.png');
   worksNote = await loadImage('assets/works.png');
   connectNote = await loadImage('assets/connect.png');
   
   about = await loadImage('assets/aboutver2.jpg');
   trebleClef = await loadImage('assets/trebleclef.png');
   bassClef = await loadImage('assets/bassclef.png');
-  doubleEighth = await loadImage('assets/eighth note.png');
+  doubleEighth = await loadImage('assets/eighthnote.png');
   quarterRest = await loadImage('assets/quarterRest.png');
 
   //music notes
