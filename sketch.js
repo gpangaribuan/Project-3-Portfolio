@@ -93,16 +93,16 @@ async function setup() {
 
   //music notes
   c4 = await loadSound('assets/c4.m4a');
-  cSharp = await loadSound('assets/c#.m4a');
+  cSharp = await loadSound('assets/csharp.m4a');
   d = await loadSound('assets/d.m4a');
-  dSharp = await loadSound('assets/d#.m4a');
+  dSharp = await loadSound('assets/dsharp.m4a');
   e = await loadSound('assets/e.m4a');
   f = await loadSound('assets/f.m4a');
-  fSharp = await loadSound('assets/f#.m4a');
+  fSharp = await loadSound('assets/fsharp.m4a');
   g = await loadSound('assets/g.m4a');
-  gSharp = await loadSound('assets/g#.m4a');
+  gSharp = await loadSound('assets/gsharp.m4a');
   a = await loadSound('assets/a.m4a');
-  aSharp = await loadSound('assets/a#.m4a');
+  aSharp = await loadSound('assets/asharp.m4a');
   b4 = await loadSound('assets/b4.m4a');
 
   //slider
