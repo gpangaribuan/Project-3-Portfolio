@@ -163,7 +163,8 @@ function mousePressed(){
     }
 
     //connect page
-    else if (mouseX > 1056 && mouseX < 1056+connectNote.width/1.5 && mouseY > 14 && mouseY < connectNote.height/1.5+14){
+    else if (mouseX > 1056 && mouseX < 1056+connectNote.width/1.5
+      && mouseY > 14 && mouseY < connectNote.height/1.5+14){
         pageIndex = 3;
     }
   }
@@ -174,24 +175,24 @@ function mousePressed(){
     if (mouseX > 1371 && mouseX < 1371+trebleClef.width
     && mouseY > 218 && mouseY < 218+trebleClef.height
     ){
-      isMoving = true;
+      isMoving= true;
     }
     if (mouseX > 1371 && mouseX < 1371+doubleEighth.width
     && mouseY > 337 && mouseY < 337+doubleEighth.height
     ){
-      isMoving = true;
+      isMoving= true;
     }
     //double eighth second point
     else if (mouseX > 1371 && mouseX < 1371+doubleEighth.width
     && mouseY > 337 && mouseY < 337+doubleEighth.height
     ){
-      isMoving = true;
+      isMoving= true;
     }
     //quarter rest third point
     else if (mouseX > 1371 && mouseX < 1371+quarterRest.width
     && mouseY > 410 && mouseY < 410+quarterRest.height
     ){
-      isMoving = true;
+      isMoving= true;
     }
     //bass clef fourth point
     else if (mouseX > 1371 && mouseX < 1371+bassClef.width
@@ -258,7 +259,9 @@ function homePage(){
   image(connectNote,1056,14,connectNote.width/1.5,connectNote.height/1.5);
 
   //if about note is hovered, note will play and float
-  if (mouseX > 352 && mouseX < 352+aboutNote.width && mouseY > 172 && mouseY < 172+aboutNote.height){
+  if (mouseX > 352 && mouseX < 352+aboutNote.width
+  && mouseY > 172 && mouseY < 172+aboutNote.height
+  ){
   e.play();
   objectY = objectY + speed;
 
@@ -273,8 +276,8 @@ function homePage(){
     //need to reset background so no overlapping
     image(cover,0,0,width,height);
     rect(0,0,width,50);
-    image(worksNote,710,110,objectY+worksNote.width/1.5,worksNote.height/1.5);
-    image(connectNote,1056,objectY+14,connectNote.width/1.5,connectNote.height/1.5);
+    image(worksNote,710,110,worksNote.width/1.5,worksNote.height/1.5);
+    image(connectNote,1056,14,connectNote.width/1.5,connectNote.height/1.5);
     image(aboutNote, 352, objectY+172,aboutNote.width/1.5,aboutNote.height/1.5);
   pop();
   }
