@@ -67,43 +67,43 @@ async function setup() {
   });
 
   //images
-  cover = await loadImage('assets/intro.jpg');
-  aboutNote = await loadImage('assets/aboutnote.png');
-  worksNote = await loadImage('assets/works.png');
-  connectNote = await loadImage('assets/connect.png');
-  subTopics = await loadImage('assets/sheetmusiccover.jpg');
+  cover = await loadImage('./assets/intro.jpg');
+  aboutNote = await loadImage('./assets/aboutnote.png');
+  worksNote = await loadImage('./assets/works.png');
+  connectNote = await loadImage('./assets/connect.png');
+  subTopics = await loadImage('./assets/sheetmusiccover.jpg');
   
-  about = await loadImage('assets/aboutver2.jpg');
-  trebleClef = await loadImage('assets/trebleclef.png');
-  bassClef = await loadImage('assets/bassclef.png');
-  doubleEighth = await loadImage('assets/eighthnote.png');
-  quarterRest = await loadImage('assets/quarterRest.png');
+  about = await loadImage('./assets/aboutver2.jpg');
+  trebleClef = await loadImage('./assets/trebleclef.png');
+  bassClef = await loadImage('./assets/bassclef.png');
+  doubleEighth = await loadImage('./assets/eighthnote.png');
+  quarterRest = await loadImage('./assets/quarterRest.png');
 
-  works = await loadImage('assets/projectspage.jpg');
-  twoD = await loadImage('assets/projects2d.jpg');
-  threeD = await loadImage('assets/projects3d.jpg');
-  video = await loadImage('assets/projectsVideo.jpg');
-  other = await loadImage('assets/projectsOther.jpg');
+  works = await loadImage('./assets/projectspage.jpg');
+  twoD = await loadImage('./assets/projects2d.jpg');
+  threeD = await loadImage('./assets/projects3d.jpg');
+  video = await loadImage('./assets/projectsVideo.jpg');
+  other = await loadImage('./assets/projectsOther.jpg');
   
-  dancingQueen = await loadImage('assets/dancingqueen.jpg');
-  leafMe = await loadImage('assets/leafme.JPG');
-  midnightStroll = await loadImage('assets/midnightstroll.gif');
-  ouch = await loadImage('assets/ouch.jpg');
-  theWaterLedMeToYou = await loadImage('assets/thewaterledmetoyou.jpg');
+  dancingQueen = await loadImage('./assets/dancingqueen.jpg');
+  leafMe = await loadImage('./assets/leafme.JPG');
+  midnightStroll = await loadImage('./assets/midnightstroll.gif');
+  ouch = await loadImage('./assets/ouch.jpg');
+  theWaterLedMeToYou = await loadImage('./assets/thewaterledmetoyou.jpg');
 
   //music notes
-  c4 = await loadSound('assets/c4.m4a');
-  cSharp = await loadSound('assets/csharp.m4a');
-  d = await loadSound('assets/d.m4a');
-  dSharp = await loadSound('assets/dsharp.m4a');
-  e = await loadSound('assets/e.m4a');
-  f = await loadSound('assets/f.m4a');
-  fSharp = await loadSound('assets/fsharp.m4a');
-  g = await loadSound('assets/g.m4a');
-  gSharp = await loadSound('assets/gsharp.m4a');
-  a = await loadSound('assets/a.m4a');
-  aSharp = await loadSound('assets/asharp.m4a');
-  b4 = await loadSound('assets/b4.m4a');
+  c4 = await loadSound('./assets/c4.m4a');
+  cSharp = await loadSound('./assets/csharp.m4a');
+  d = await loadSound('./assets/d.m4a');
+  dSharp = await loadSound('./assets/dsharp.m4a');
+  e = await loadSound('./assets/e.m4a');
+  f = await loadSound('./assets/f.m4a');
+  fSharp = await loadSound('./assets/fsharp.m4a');
+  g = await loadSound('./assets/g.m4a');
+  gSharp = await loadSound('./assets/gsharp.m4a');
+  a = await loadSound('./assets/a.m4a');
+  aSharp = await loadSound('./assets/asharp.m4a');
+  b4 = await loadSound('./assets/b4.m4a');
 
   //slider
   sliderLength = width-1000;
