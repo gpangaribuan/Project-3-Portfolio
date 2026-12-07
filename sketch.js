@@ -86,7 +86,7 @@ async function setup() {
   other = await loadImage('assets/projectsOther.jpg');
   
   dancingQueen = await loadImage('assets/dancingqueen.jpg');
-  leafMe = await loadImage('assets/leafme.jpg');
+  leafMe = await loadImage('assets/leafme.JPG');
   midnightStroll = await loadImage('assets/midnightstroll.gif');
   ouch = await loadImage('assets/ouch.jpg');
   theWaterLedMeToYou = await loadImage('assets/thewaterledmetoyou.jpg');
