@@ -520,7 +520,11 @@ function connectPage(){
   fill(54, 40, 21);
   rect(0,0,width,50);
   textSize(70);
+  textAlign(LEFT);
   text('linktr.ee/ijotopia',width*2/3-80,400);
+  textSize(10);
+  textAlign(RIGHT);
+  text('Images sourced from pixabay. Audio sourced from flat.io personal sheet music. All other components made on Photoshop or taken personally.',width-6,height-20)
 }
 
 function twoDPage(){
