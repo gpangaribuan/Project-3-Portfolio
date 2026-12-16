@@ -521,7 +521,18 @@ function connectPage(){
   rect(0,0,width,50);
   textSize(70);
   textAlign(LEFT);
-  text('linktr.ee/ijotopia',width*2/3-80,400);
+  textFont("sans-serif");
+  text('linktr.ee/ijotopia',width*2/3-80,200);
+  textSize(50);
+  textFont(font);
+  text('Artist Statement',width*2/3-80,300);
+  textFont("sans-serif");
+  textSize(13);
+  text('This portfolio was inspired by my love of music and playfulness. I wanted to create',width*2/3-80,350);
+  text('something unique while also being a placeholder for all my pieces. I love how I could',width*2/3-80,370);
+  text('incorporate interactive parts so that others may be immersed as well. Overall I feel like',width*2/3-80,390);
+  text('I achieved the feel I wanted. I created everything on Photoshop and designed this website from',width*2/3-80,410);
+  text('scratch, including the coding. I learned a lot in this process and successfully created a portfolio.',width*2/3-80,430);
   textSize(10);
   textAlign(RIGHT);
   text('Images sourced from pixabay. Audio sourced from flat.io personal sheet music. All other components made on Photoshop or taken personally.',width-6,height-20)
