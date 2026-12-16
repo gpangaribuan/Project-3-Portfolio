@@ -1,7 +1,11 @@
+let font;
+
+//background pages
 let cover;
 let about;
 let works;
 let subTopics;
+let connect;
 
 //first page elements
 let aboutNote;
@@ -18,12 +22,12 @@ let threeD;
 let video;
 let other;
 //2d elements
-let dancingQueen;
 let leafMe;
 let midnightStroll;
 let ouch;
 let theWaterLedMeToYou;
 
+//music notes
 let c4;
 let cSharp;
 let d;
@@ -37,16 +41,38 @@ let a;
 let aSharp;
 let b4;
 
-
+//moving variables
 let objectY = 0;
 let speed = 0.2;
-let sliderX; 
-let sliderY; 
-let sliderLength = 500; 
-let sliderValue = 0; 
-let isMoving = false;
 let pageIndex = 0;
 
+//slider stuff
+let sliderTrebleX; 
+let sliderTrebleY; 
+let sliderTrebleLength = 500; 
+let sliderTrebleValue = 0; 
+let sliderBassX; 
+let sliderBassY; 
+let sliderBassLength = 500; 
+let sliderBassValue = 0; 
+let sliderRestX; 
+let sliderRestY; 
+let sliderRestLength = 500; 
+let sliderRestValue = 0; 
+let sliderEighthX; 
+let sliderEighthY; 
+let sliderEighthLength = 500; 
+let sliderEighthValue = 0; 
+let isMovingTreble = false;
+let isMovingBass = false;
+let isMovingRest = false;
+let isMovingEighth = false;
+let trebleDirection = 1;
+let bassDirection = 1;
+let restDirection = 1;
+let eighthDirection = 1;
+
+let scroll = 0;
 
 async function setup() {
   createCanvas(windowWidth, windowHeight);
@@ -72,6 +98,7 @@ async function setup() {
   worksNote = await loadImage('./assets/works.png');
   connectNote = await loadImage('./assets/connect.png');
   subTopics = await loadImage('./assets/sheetmusiccover.jpg');
+  connect = await loadImage('./assets/connectwme.jpg');
   
   about = await loadImage('./assets/aboutver2.jpg');
   trebleClef = await loadImage('./assets/trebleclef.png');
@@ -85,7 +112,6 @@ async function setup() {
   video = await loadImage('./assets/projectsVideo.jpg');
   other = await loadImage('./assets/projectsOther.jpg');
   
-  dancingQueen = await loadImage('./assets/dancingqueen.jpg');
   leafMe = await loadImage('./assets/leafme.JPG');
   midnightStroll = await loadImage('./assets/midnightstroll.gif');
   ouch = await loadImage('./assets/ouch.jpg');
@@ -105,11 +131,27 @@ async function setup() {
   aSharp = await loadSound('./assets/asharp.m4a');
   b4 = await loadSound('./assets/b4.m4a');
 
-  //slider
-  sliderLength = width-1000;
+  //font
+  font = await loadFont('./assets/tangerine.ttf')
+
+  //sliders
+  //treble clef
+  sliderTrebleLength = width-1000;
   //will draw slider out more
-  sliderX = width-500;
-  sliderY = height/2-120;
+  sliderTrebleX = width-500;
+  sliderTrebleY = height/2-120;
+  //bass clef
+  sliderBassLength = width-1000;
+  sliderBassX = width-500;
+  sliderBassY = height/2-120;
+  //quarter rest
+  sliderRestLength = width-1000;
+  sliderRestX = width-500;
+  sliderRestY = height/2-120;
+  //double eighth
+  sliderEighthLength = width-1000;
+  sliderEighthX = width-500;
+  sliderEighthY = height/2-120;
 
   cursor('assets/cursorresized.png');
   image(cover,0,0,width,height);
@@ -122,7 +164,7 @@ function draw() {
   if(pageIndex == 0){
    homePage();
   }
-  else if(pageIndex == 1){
+  else if (pageIndex == 1){
     aboutPage();
   }
   else if (pageIndex == 2){
@@ -144,9 +186,9 @@ function draw() {
     otherPage();
   }
 
- //if need coordinates on screen live:
- fill(255);
- text(`X: ${int(mouseX)}, Y: ${int(mouseY)}`, 20, height-50);
+ //if need coordinates live on screen:
+ /*fill(255);
+ text(`X: ${int(mouseX)}, Y: ${int(mouseY)}`, 20, height-50);*/
 
 }
 
@@ -170,39 +212,63 @@ function mousePressed(){
   }
 
   //slider movement on about page
-  if (pageIndex == 1){
+  else if (pageIndex == 1){
+    //reset first
+    isMovingTreble = false;
+    isMovingBass = false;
+    isMovingRest = false;
+    isMovingEighth = false;
+
     //treble clef first point
-    if (mouseX > 1371 && mouseX < 1371+trebleClef.width
-    && mouseY > 218 && mouseY < 218+trebleClef.height
-    ){
-      isMoving= true;
+    if (mouseX > width-80-sliderTrebleValue && mouseX < width-80-sliderTrebleValue+trebleClef.width/8 &&
+        mouseY > sliderTrebleY && mouseY < sliderTrebleY+trebleClef.height/8){
+      isMovingTreble = true;
+      if (sliderTrebleValue == 0){
+        trebleDirection = 1;
+      }
+      else {
+        trebleDirection = -1;
+      }
     }
-    if (mouseX > 1371 && mouseX < 1371+doubleEighth.width
-    && mouseY > 337 && mouseY < 337+doubleEighth.height
-    ){
-      isMoving= true;
-    }
+
     //double eighth second point
-    else if (mouseX > 1371 && mouseX < 1371+doubleEighth.width
-    && mouseY > 337 && mouseY < 337+doubleEighth.height
-    ){
-      isMoving= true;
+    else if (mouseX > width-80-sliderEighthValue && mouseX < width-80-sliderEighthValue+doubleEighth.width/5 &&
+            mouseY > sliderEighthY+120 && mouseY < sliderEighthY+120+doubleEighth.height/5){
+      isMovingEighth = true;
+      if (sliderEighthValue == 0){
+        eighthDirection = 1;
+      }
+      else {
+        eighthDirection = -1;
+      }
     }
+
     //quarter rest third point
-    else if (mouseX > 1371 && mouseX < 1371+quarterRest.width
-    && mouseY > 410 && mouseY < 410+quarterRest.height
-    ){
-      isMoving= true;
+    else if (mouseX > width-80-sliderRestValue && mouseX < width-80-sliderRestValue+quarterRest.width/4 &&
+            mouseY > sliderRestY+200 && mouseY < sliderRestY+200+quarterRest.height/4){
+      isMovingRest = true;
+      if (sliderRestValue == 0){
+        restDirection = 1;
+      }
+      else {
+        restDirection = -1;
+      }
     }
+
     //bass clef fourth point
-    else if (mouseX > 1371 && mouseX < 1371+bassClef.width
-    && mouseY > 504 && mouseY < 504+bassClef.height
-    ){
-      isMoving= true;
+    else if (mouseX > width-80-sliderBassValue && mouseX < width-80-sliderBassValue+bassClef.width/5 &&
+            mouseY > sliderBassY+290 && mouseY < sliderBassY+290+bassClef.height/5){
+      isMovingBass = true;
+      if (sliderBassValue == 0){
+        bassDirection = 1;
+      }
+      else {
+        bassDirection = -1;
+      }
     }
   }
 
-  if (pageIndex == 2){
+  else if (pageIndex == 2){
     //clicks into new pages
    if (mouseY > 24 && mouseY < 367){
       if (mouseX > 135 && mouseX < 285){
@@ -247,6 +313,18 @@ function mousePressed(){
       a.play();
     }
   }
+}
+
+function mouseWheel(event){
+   scroll -= event.deltaX;
+
+  if (scroll > 0) {
+    scroll = 0;
+  }
+  else if (scroll < -1070) {
+    scroll = -1070;
+  }
+  return false;
 }
 
 function homePage(){
@@ -332,27 +410,77 @@ function aboutPage(){
   rect(0,0,width,50);
 
   //slider
-  if (isMoving && sliderValue < 500) {
-    sliderValue += 5;
+  if (isMovingTreble){
+    sliderTrebleValue += 5*trebleDirection;
+
+    //changes direction of slider
+    if (sliderTrebleValue >= 500){
+      sliderTrebleValue = 500;
+      isMovingTreble = false;
+    }
+    else if (sliderTrebleValue <= 0){
+      sliderTrebleValue = 0;
+      isMovingTreble = false;
+    }
+  }
+  if (isMovingBass) {
+    sliderBassValue += 5*bassDirection;
+    if (sliderBassValue >= 500){
+      sliderBassValue = 500;
+      isMovingBass = false;
+    }
+    else if (sliderBassValue <= 0){
+      sliderBassValue = 0;
+      isMovingBass = false;
+    }
+  }
+  if (isMovingRest) {
+    sliderRestValue += 5*restDirection;
+    if (sliderRestValue >= 500){
+      sliderRestValue = 500;
+      isMovingRest = false;
+    }
+    else if (sliderRestValue <= 0){
+      sliderRestValue = 0;
+      isMovingRest = false;
+    }
+  }
+  if (isMovingEighth) {
+    sliderEighthValue += 5*eighthDirection;
+    if (sliderEighthValue >= 500){
+      sliderEighthValue = 500;
+      isMovingEighth = false;
+    }
+    else if (sliderEighthValue <= 0){
+      sliderEighthValue = 0;
+      isMovingEighth = false;
+    }
   }
   //slider knobs
-  image(trebleClef, width-30 - sliderValue-50, sliderY, trebleClef.width/8,trebleClef.height/8);
-  image(doubleEighth,width-30 - sliderValue-50, sliderY+120, doubleEighth.width/5,doubleEighth.height/5);
-  image(quarterRest,width-30 - sliderValue-50, sliderY+200, quarterRest.width/4,quarterRest.height/4);
-  image(bassClef,width-30 - sliderValue-50, sliderY+290, bassClef.width/5,bassClef.height/5);
+  image(trebleClef, width-30 - sliderTrebleValue-50, sliderTrebleY, trebleClef.width/8,trebleClef.height/8);
+  image(doubleEighth,width-30 - sliderEighthValue-50, sliderEighthY+120, doubleEighth.width/5,doubleEighth.height/5);
+  image(quarterRest,width-30 - sliderRestValue-50, sliderRestY+200, quarterRest.width/4,quarterRest.height/4);
+  image(bassClef,width-30 - sliderBassValue-50, sliderBassY+290, bassClef.width/5,bassClef.height/5);
   
   push();
     fill(255);
     noStroke();
-    textSize(16);
+    textFont(font);
+    textSize(40);
     textAlign(LEFT);
-    text('Mainly digital focus, but I try my best to mix as many disciplines as I can.', width-50 - sliderValue+50, sliderY+50);
+    text('Mainly focused on film and mixed media work.', width-50 - sliderTrebleValue+50, sliderTrebleY+50);
+    textSize(35);
+    text('Most comfortable with traditional 2D and digital 3D art.', width-50 - sliderEighthValue+50, sliderEighthY+140);
+    textSize(40);
+    text('I want my art to leave people feeling something new.', width-50 - sliderRestValue+50, sliderRestY+230);
+    textSize(34);
+    text('I believe that right now making art is more important than ever.', width-50 - sliderBassValue+50, sliderBassY+315);
   pop();
   
 }
 
 function worksPage(){
-  image(works,-49,50,works.width/1.2,works.height/1.55);
+  /*image(works,-49,50,works.width/1.2,works.height/1.55);
   fill(54, 40, 21);
   rect(0,0,width,50);
 
@@ -374,28 +502,37 @@ function worksPage(){
       image(other,-49,50,works.width/1.2,works.height/1.55);
       aSharp.play();
     }
-  }
-}
+  }*/
 
-function connectPage(){
-  background(0);
-  fill("white");
-  text("Page four", 175, 350);
-  fill(255);
-  circle(width/2, height/2,100);  
-}
-
-function twoDPage(){
   image(subTopics,0,0,width,height);
   fill(54, 40, 21);
   rect(0,0,width,50);
 
   //art pieces to scroll between
-  image(ouch,50,180,ouch.width/5.5,ouch.height/5.5);
-  image(theWaterLedMeToYou,200,180,theWaterLedMeToYou.width/6.3,theWaterLedMeToYou.height/6.3);
-  image(leafMe,250,180,leafMe.width/3,leafMe.height/3);
-  image(dancingQueen,300,180,dancingQueen.width/4.5,dancingQueen.height/4.5);
-  image(midnightStroll,350,180,midnightStroll.width/2.3,midnightStroll.height/2.3);
+  image(ouch,50+scroll,180,ouch.width/5.5,ouch.height/5.5);
+  image(theWaterLedMeToYou,625+scroll,180,theWaterLedMeToYou.width/6.3,theWaterLedMeToYou.height/6.3);
+  image(leafMe,1015+scroll,180,leafMe.width/4,leafMe.height/4);
+  image(midnightStroll,leafMe.width/4+1065+scroll,180,midnightStroll.width/2.4,midnightStroll.height/2.4);
+}
+
+function connectPage(){
+  image(connect,0,0,width,height);
+  fill(54, 40, 21);
+  rect(0,0,width,50);
+  textSize(70);
+  text('linktr.ee/ijotopia',width*2/3-80,400);
+}
+
+function twoDPage(){
+  /*image(subTopics,0,0,width,height);
+  fill(54, 40, 21);
+  rect(0,0,width,50);
+
+  //art pieces to scroll between
+  image(ouch,50+scroll,180,ouch.width/5.5,ouch.height/5.5);
+  image(theWaterLedMeToYou,625+scroll,180,theWaterLedMeToYou.width/6.3,theWaterLedMeToYou.height/6.3);
+  image(leafMe,1015+scroll,180,leafMe.width/4,leafMe.height/4);
+  image(midnightStroll,leafMe.width/4+1065+scroll,180,midnightStroll.width/2.4,midnightStroll.height/2.4);*/
 }
 
 function threeDPage(){
